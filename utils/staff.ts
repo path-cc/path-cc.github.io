@@ -1,0 +1,60 @@
+import { load } from 'js-yaml';
+import { getRawFile, getRepoPaths } from '@chtc/web-components/github';
+import type { Staff } from '@chtc/web-components/content';
+import type { Website } from '@chtc/web-components/content';
+import { withRetry } from '@/utils/retry';
+
+const ORGANIZATION = 'chtc';
+const REPO = 'staff-list';
+const BRANCH = 'init-staff-list';
+const IMAGE_BASE_URL = 'https://chtc.github.io/staff-list/';
+
+/**
+ * Every person in the shared CHTC/staff-list repository, with the overrides for
+ * `website` applied and image paths made absolute.
+ *
+ * Reads both `.yml` and `.yaml` files; `getStaff` from
+ * `@chtc/web-components/content` reads only `.yml`, and some people are filed
+ * under the other extension.
+ */
+export async function getStaff(website: Website): Promise<Staff[]> {
+  const paths = await withRetry('Listing staff files', () => getRepoPaths(ORGANIZATION, REPO, BRANCH));
+
+  return Promise.all(
+    paths
+      .filter(
+        (path) =>
+          (path.endsWith('.yml') || path.endsWith('.yaml')) &&
+          !path.includes('/')
+      )
+      .map((path) => getStaffMember(path, website))
+  );
+}
+
+/**
+ * A personal link written without its scheme (`www.linkedin.com/in/…`) would
+ * be read as a path on this site, so it gets `https://`.
+ */
+function absoluteUrl(url: string | undefined): string | undefined {
+  if (!url || /^[a-z][a-z0-9+.-]*:/i.test(url) || url.startsWith('/')) return url;
+  return `https://${url}`;
+}
+
+async function getStaffMember(path: string, website: Website): Promise<Staff> {
+  const text = await withRetry(`Fetching ${path}`, () => getRawFile(ORGANIZATION, REPO, path, BRANCH));
+  const data = load(text) as Staff;
+  const merged = {
+    ...data,
+    // The per-site block (`path:`) overrides the shared fields, so a person can
+    // carry a different title, weight or promoted flag on each team page.
+    ...data?.[website],
+  };
+
+  return {
+    ...merged,
+    website: absoluteUrl(merged.website),
+    image: merged.image && new URL(merged.image, IMAGE_BASE_URL).toString(),
+  };
+}
+
+export default getStaff;

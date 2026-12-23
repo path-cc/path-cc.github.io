@@ -1,0 +1,5 @@
+[
+  {"source": "/nairr.html", "destination": "/nairr/"},
+  {"source": "/nairr/path-on-nairr.html", "destination": "/nairr/path-on-nairr/"},
+  {"source": "/nairr/initial_report/report.html", "destination": "/nairr/initial_report/report/"}
+]

@@ -1,0 +1,28 @@
+/* Anchors and focused elements stop below the sticky header. */
+html {
+  scroll-padding-top: 96px;
+}
+
+.MuiAlert-message {
+  font-size: .875rem;
+}
+
+/* Final p tag in an alert doesn't have margin bottom */
+.MuiAlert-message :last-child {
+    margin-bottom: 0;
+}
+
+/*
+ Enables images based on color mode
+ */
+@media (prefers-color-scheme: dark) {
+    img[mode="light"] {
+        display: none;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    img[mode="dark"] {
+        display: none;
+    }
+}

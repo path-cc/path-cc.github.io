@@ -1,11 +1,12 @@
 services:
   web:
-    image: ruby:3.4
+
+    build: .
     volumes:
       - .:/app
     working_dir: /app
-    command: /bin/bash -c "bundle install && bundle update --bundler && bundle exec jekyll serve --watch --config _config.yml -H 0.0.0.0 -P 8011"
+    command: /bin/sh -c "pnpm install && pnpm run dev"
     ports:
-      - "8011:8011"
+      - "3000:3000"
     stdin_open: true
     tty: true

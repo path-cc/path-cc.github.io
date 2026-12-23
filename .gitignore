@@ -1,20 +1,59 @@
-# NPM
-node_modules
-npm-debug.log
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# Jekyll
-_site
-_site/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
 
-# Temporary files
-tmp
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
 .DS_Store
-Desktop.ini
-._*
-Thumbs.db
-.Spotlight-V100
-.Trashes
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# migration comparison output
+/migration-missing.txt
+/live-migration-missing.txt
+/legacy-pages.html
+
+# Claude: local settings stay out; project skills are shared
+.claude/*
+!.claude/skills/
+
+# Jetbrains
 .idea
+
+# Generated Images
+**/nextImageExportOptimizer/**
+**/next-image-export-optimizer-hashes.json
+/remoteImagesForOptimization/
+
+# Remote image manifest, written during `next build`
+/.remote-images.json
+/.remote-images/
+
+# Unlighthouse reports
+/.unlighthouse/

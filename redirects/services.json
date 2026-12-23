@@ -1,0 +1,18 @@
+[
+  { "source": "/services/facilitation.html", "destination": "/services/facilitation/", "text": "Meet the Facilitation Team" },
+  { "source": "/facilitation-team.html", "destination": "/services/facilitation/", "text": "Meet the Facilitation Team" },
+  { "source": "/facility/check_email.html", "destination": "/facility/check_email/", "text": "Check your email" },
+  { "source": "/facility/citations.html", "destination": "/facility/citations/", "text": "Acknowledging the PATh Facility" },
+  { "source": "/facility/generate-ssh-key.html", "destination": "/facility/generate-ssh-key/", "text": "Generate SSH Keys and Activate Your PATh Facility Login" },
+  { "source": "/facility/registration.html", "destination": "/facility/registration/", "text": "Registration and Login for the PATh Facility" },
+  { "source": "/ai-hubs.html", "destination": "/ai-hubs/", "text": "NSF State and Regional AI Infrastructure Hubs" },
+  { "source": "/pearc26-enroll.html", "destination": "/pearc26-enroll/", "text": "PEARC 2026 enrollment" },
+  { "source": "/htc23.html", "destination": "https://agenda.hep.wisc.edu/event/2014/", "text": "Throughput Computing 23" },
+  { "source": "/htc24.html", "destination": "https://agenda.hep.wisc.edu/event/2175/", "text": "Throughput Computing 24" },
+  { "source": "/htc25.html", "destination": "/events/2025/06/02/throughput-computing-week/", "text": "Throughput Computing 25" },
+  { "source": "/logos.html", "destination": "/branding/", "text": "PATh branding" },
+  { "source": "/office-hours-signin.html", "destination": "https://go.wisc.edu/osgofficehourssignin", "text": "Office Hours sign-in" },
+  { "source": "/office-hours-zoom.html", "destination": "https://go.wisc.edu/osgofficehourszoom", "text": "Office Hours" },
+  { "source": "/review.html", "destination": "https://agenda.hep.wisc.edu/event/2008/", "text": "the Agenda" },
+  { "source": "/pearc26-register.html", "destination": "https://registry.cilogon.org/registry/co_petitions/start/coef:652", "text": "PEARC 2026 registration page" }
+]
